@@ -500,6 +500,17 @@
 <script src="https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js"></script>
 <script>window.jotformEmbedHandler("iframe[id='JotFormIFrame-242345882180155']", "https://form.jotform.com/")</script>
 <script>window.jotformEmbedHandler("iframe[id='JotFormIFrame-263364015165150']", "https://form.jotform.com/")</script>
+<script>
+/* Both embedded forms post "setHeight:<px>:<formId>"; size each iframe to its own form. */
+window.addEventListener("message", function (e) {
+  if (typeof e.data !== "string" || !/jotform\.com$/.test(new URL(e.origin).hostname)) return;
+  var a = e.data.split(":");
+  if (a[0] !== "setHeight" || !a[2]) return;
+  var f = document.getElementById("JotFormIFrame-" + a[2]);
+  var h = parseInt(a[1], 10);
+  if (f && h > 0) f.style.height = (h + 20) + "px";
+});
+</script>
 <script src="https://pawsic.org/js/main.js?v=20260929"></script>
 </body>
 </html>
